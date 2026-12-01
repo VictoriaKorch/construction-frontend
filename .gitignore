@@ -25,3 +25,5 @@ dist-ssr
 # SSL certificates
 *.key
 *.crt
+
+src-tauri/target

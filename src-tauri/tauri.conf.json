@@ -1,0 +1,39 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "ConstructionCalculator",
+  "version": "0.1.0",
+  "identifier": "com.victoriakorch.construction",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:5173",
+    "beforeDevCommand": "npm run dev:tauri",
+    "beforeBuildCommand": "npm run build:tauri"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "СтройРасчет — Гость",
+        "width": 1200,
+        "height": 800,
+        "resizable": true,
+        "fullscreen": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' http://localhost:5173 http://10.74.106.77:5173; img-src 'self' http://ВАШ_ZEROTIER_IP:9000 data: blob:; media-src 'self' http://ВАШ_ZEROTIER_IP:9000 data: blob:; connect-src 'self' http://ВАШ_ZEROTIER_IP:3000 http://ВАШ_ZEROTIER_IP:9000 https: data: blob:; script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval' blob: https:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline';"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  }
+}

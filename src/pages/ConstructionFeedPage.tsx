@@ -5,9 +5,10 @@ import type { AppDispatch, RootState } from "../store";
 import { toggleLikeAsync } from "../store/constructionSlice";
 import { api } from "../api";
 import { CONSTRUCTION_MOCK, type ConstructionResponseDto } from "../modules/construction_mock";
+import { IS_TAURI, MEDIA_BASE } from "../native/config";
 import axios from "axios";
 
-const defaultImage = `${import.meta.env.BASE_URL}default.jpg`;
+const defaultImage = IS_TAURI ? "/default.jpg" : `${import.meta.env.BASE_URL}default.jpg`;
 
 export const ConstructionFeedPage: FC = () => {
   const { id } = useParams();
@@ -96,7 +97,7 @@ export const ConstructionFeedPage: FC = () => {
   };
 
   const handleLikeClick = () => {
-    if (pageData && isAuthenticated === 1) {
+    if (!IS_TAURI && pageData && isAuthenticated === 1) {
       dispatch(toggleLikeAsync({ id: pageData.id, currentLike: pageData.isLiked }));
 
       const newIsLiked = pageData.isLiked === 1 ? 0 : 1;
@@ -113,14 +114,14 @@ export const ConstructionFeedPage: FC = () => {
   if (loading) return <div style={{display:'flex', height:'100%', justifyContent:'center', alignItems:'center'}}>Загрузка...</div>;
   if (!pageData) return <div style={{display:'flex', height:'100%', justifyContent:'center', alignItems:'center'}}>Нет данных для отображения</div>;
 
-  const isLikeActive = isAuthenticated === 1 && pageData.isLiked === 1;
+  const isLikeActive = !IS_TAURI && isAuthenticated === 1 && pageData.isLiked === 1;
 
   return (
     <div className="feed-container">
       <div className="video-wrapper">
         {pageData.videoUrl ? (
           <video 
-            src={`/construction-assets/${pageData.videoUrl}`} 
+            src={`${MEDIA_BASE}/${pageData.videoUrl}`} 
             className="feed-video" 
             autoPlay 
             muted 
@@ -129,7 +130,7 @@ export const ConstructionFeedPage: FC = () => {
           />
         ) : (
           <img 
-            src={pageData.imageUrl ? `/construction-assets/${pageData.imageUrl}` : defaultImage} 
+            src={pageData.imageUrl ? `${MEDIA_BASE}/${pageData.imageUrl}` : defaultImage} 
             className="feed-video" 
             alt={pageData.title} 
           />
@@ -148,7 +149,7 @@ export const ConstructionFeedPage: FC = () => {
                     style={{ 
                       background: 'none', 
                       border: 'none', 
-                      cursor: isAuthenticated === 1 ? 'pointer' : 'default' 
+                      cursor: !IS_TAURI && isAuthenticated === 1 ? 'pointer' : 'default' 
                     }}
                   >
                     <div 

@@ -268,7 +268,6 @@ body {
     width: 100%;
 }
 
-/* Центрирование страницы входа */
 .login-container {
     display: flex;
     flex-direction: column;
@@ -294,7 +293,7 @@ body {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    margin-bottom: 24px;
+    margin-bottom: 16px;
     width: 100%;
 }
 
@@ -363,6 +362,101 @@ body {
     cursor: pointer;
 }
 
+/* ===== AI ПОИСК ПО ФОТО (CLIP / SigLIP) ===== */
+.ai-search-panel {
+    background: #f8f9fb;
+    border: 1px solid #e8e9ec;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 20px;
+}
+
+.ai-search-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.ai-search-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.ai-search-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ai-preview-thumb {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #d0d5dd;
+}
+
+.ai-action-btn {
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #d0d5dd;
+    background: #fff;
+    color: #152242;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.ai-action-btn.primary {
+    background: #0468ff;
+    color: #fff;
+    border-color: #0468ff;
+}
+
+.ai-action-btn:hover:not(:disabled) {
+    opacity: 0.9;
+}
+
+.ai-action-btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.ai-param-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #152242;
+    font-weight: 500;
+}
+
+.ai-threshold-input,
+.ai-topk-select {
+    padding: 5px 8px;
+    border: 1px solid #d0d5dd;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #152242;
+    background: #fff;
+}
+
+.ai-threshold-input {
+    width: 68px;
+}
+
+.ai-status-message {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #0468ff;
+    font-weight: 500;
+}
+
 /* Стандартный вариант: 2 колонки (смартфоны 361px - 767px) */
 .services-grid {
     display: grid;
@@ -418,6 +512,13 @@ body {
     margin-bottom: 4px;
 }
 
+.card-similarity {
+    font-size: 13px;
+    font-weight: 600;
+    color: #0468ff;
+    margin-bottom: 4px;
+}
+
 .card-footer {
     display: flex;
     flex-direction: column;
@@ -448,7 +549,6 @@ body {
 
 /* ===== АДАПТИВНОСТЬ (MEDIA QUERIES) ===== */
 
-/* Узкие экраны (до 360px): 1 колонка */
 @media (max-width: 360px) {
     .services-grid {
         grid-template-columns: 1fr;
@@ -469,7 +569,6 @@ body {
     }
 }
 
-/* Планшеты и ПК (от 768px): 3 колонки и полноэкранная лента */
 @media (min-width: 768px) {
     .tile-container {
         max-width: 980px;

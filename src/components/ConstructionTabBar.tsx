@@ -5,6 +5,7 @@ import axios from "axios";
 import type { AppDispatch, RootState } from "../store";
 import { logoutSuccess, logoutFailure } from "../store/userSlice";
 import { resetFilters, getConstructionsList } from "../store/constructionSlice";
+import { IS_TAURI } from "../native/config";
 
 export const ConstructionTabBar: FC = () => {
   const navigate = useNavigate();
@@ -14,15 +15,13 @@ export const ConstructionTabBar: FC = () => {
   const isAuthenticated = useSelector((state: RootState) => state.user.isAuthenticated);
 
   const isFeed = location.pathname.startsWith("/construction/feed");
-  const isList = location.pathname === "/construction";
+  const isList = location.pathname === "/construction" || location.pathname === "/";
   const isAdd = location.pathname === "/construction/add";
 
   const handleLogout = async () => {
     try {
-      // Прямой запрос деавторизации через axios
       await axios.post("/api/users/logout");
       
-      // Вручную очищаем состояние в Redux
       dispatch(logoutSuccess());
       dispatch(resetFilters());          
       navigate("/construction"); 
@@ -47,7 +46,7 @@ export const ConstructionTabBar: FC = () => {
         type="button" 
         className={`nav-item ${isAdd ? "active" : ""}`} 
         onClick={() => navigate("/construction/add")}
-        disabled={isAuthenticated === 0}
+        disabled={IS_TAURI || isAuthenticated === 0}
       >
         Добавить
       </button>
@@ -59,11 +58,12 @@ export const ConstructionTabBar: FC = () => {
         Плитка
       </button>
       
-      {isAuthenticated === 0 ? (
+      {IS_TAURI || isAuthenticated === 0 ? (
         <button 
           type="button" 
           className="nav-item" 
           onClick={() => navigate("/users/login")}
+          disabled={IS_TAURI}
         >
           Вход
         </button>
